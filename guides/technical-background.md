@@ -73,7 +73,7 @@ Gelb leuchtet jeder DOM Knoten, der neu erzeugt wird: links bei jedem Klick alle
 
 ## 2. Thinking in React
 
-Aus einem Mockup wird in sechs Schritten die Workout App.
+Thinking in React ist das Vorgehen, mit dem wir ein UI bauen: vom Mockup in sechs Schritten zur App.
 
 <img src="_assets/react-thinking.png" alt="Thinking in React" width="70%" style="padding: 16px 32px">
 
@@ -91,7 +91,7 @@ Aus einem Mockup wird in sechs Schritten die Workout App.
 
 ## 3. Component
 
-`App`, `WorkoutList` und `AddWorkout` sind Komponenten: Funktionen, die JSX zurückgeben.
+Eine Komponente ist ein Baustein des UI: eine Funktion, die JSX zurückgibt. `App`, `WorkoutList` und `AddWorkout` sind unsere drei.
 
 - *App.tsx*
 
@@ -113,33 +113,37 @@ export function App() {
 }
 ```
 
-- **Function Component**: eine Funktion, die JSX zurückgibt. React ruft sie auf.
+- **Component**: eine JavaScript Funktion, die JSX zurückgibt. React ruft sie auf, nicht wir.
+- **Reuse**: ein Baustein mit eigenem Markup und eigener Logik, einmal schreiben, mehrfach verwenden.
 - **PascalCase**: `<WorkoutList/>` ist eine Komponente, `<section>` ein HTML Element.
-- **Named Export**: `main.tsx` importiert `App` mit `{ }`, darum braucht nur `App` ein `export`.
 
 ## 4. JSX
 
-`WorkoutList` gibt JSX zurück: Markup-Syntax in JavaScript, die wie HTML aussieht.
+JSX ist Markup direkt im JavaScript, es sieht aus wie HTML. So stehen Markup und Logik einer Komponente an einem Ort.
 
 - *App.tsx*
 
 ```tsx
-<div key={workout.id} className="workout-list-elem">
-  <input type="checkbox" id={workout.id}/>
-  <label htmlFor={workout.id}>{workout.title}</label>
-</div>
+function WorkoutList() {
+  const title = "Workout List";
+
+  // the component returns JSX: one root element
+  return (
+    <section className="workout-list">
+
+      {/* dynamic: { } switches to JavaScript */}
+      <h2>{title}</h2>
+
+      {/* static: plain markup */}
+      <p>No workouts available</p>
+    </section>
+  )
+}
 ```
 
-| HTML | JSX |
-|---|---|
-| `for="1"` | `htmlFor={workout.id}` |
-| `class="workout-list-elem"` | `className="workout-list-elem"` |
-| `<input>` | `<input/>` |
-| `onclick="..."` | `onClick={handleClick}` |
-
+- **JSX**: JavaScript XML, eine Syntax für Markup in JavaScript.
 - **Expression**: `{ }` wechselt von Markup zu JavaScript.
-- **Fragment**: `<>...</>` fasst mehrere Elemente zu einem Root Element zusammen.
-- **React Element**: der Compiler übersetzt JSX in Function Calls, das Ergebnis ist ein Objekt.
+- **camelCase**: Attribute schreiben wir in camelCase, `class` heißt `className`.
 
 ## 5. Decomposition
 
@@ -172,25 +176,44 @@ Ohne Komponenten wäre das UI eine einzige Funktion. Darum zerlegen wir das Mock
 
 ## 6. Props: Daten nach unten
 
-`App` übergibt `title` und `workouts` als Props an `WorkoutList`, wie Argumente an eine Funktion.
+Props sind die Parameter einer Komponente. `App` übergibt damit `title` und `workouts` an `WorkoutList`.
 
 <img src="_assets/react-flow.png" alt="Daten nach unten, Events nach oben" width="55%">
 
 - *App.tsx*
 
 ```tsx
-// App passes the props down
-<WorkoutList
-  title={title}
-  workouts={workouts}/>
+// Parent: App passes title and workouts down as props
+export function App() {
+  const appTitle = "Workout List";
+  const appWorkoutList = initialWorkouts;
 
-// WorkoutList receives the props
+  return (
+    <main>
+      {/* left: the name of the prop, right in { }: the value */}
+      <WorkoutList
+        title={appTitle}
+        workouts={appWorkoutList}/>
+    </main>
+  )
+}
+```
+
+```tsx
+// the props of WorkoutList and their types
 type WorkoutListProps = {
   title: string,
   workouts: Workout[],
 }
 
+// Child: WorkoutList receives the props as parameters
 function WorkoutList({title, workouts}: WorkoutListProps) {
+  return (
+    <section>
+      <h2>{title}</h2>
+    </section>
+  )
+}
 ```
 
 ```tsx
@@ -206,7 +229,7 @@ function WorkoutList(props: WorkoutListProps) {
 
 ## 7. Listen und key
 
-`map` erzeugt aus jedem Workout ein JSX Element, der `key` identifiziert es.
+Aus einem Array wird mit `map` eine Liste im UI. Ändert sich die Liste, erkennt React am `key`, welches Element neu, gelöscht oder gleich geblieben ist.
 
 - *App.tsx*
 
@@ -220,12 +243,13 @@ function WorkoutList(props: WorkoutListProps) {
 }
 ```
 
-- **`key`**: eindeutig und stabil, darum die `id` des Workouts.
-- **Kein Index als `key`**: nach einem Delete verschieben sich die Indizes, React ordnet die Elemente falsch zu.
+- **List Rendering**: `map` macht aus jedem Workout ein JSX Element.
+- **`key`**: identifiziert ein Element in der Liste. Eindeutig und stabil, darum die `id` des Workouts.
+- **Efficient**: mit dem `key` ändert React nur das betroffene Element im DOM, nicht die ganze Liste.
 
 ## 8. Conditional Rendering
 
-Leere Liste, erledigtes Workout: Bedingungen im UI, und drei Wege dafür.
+Conditional Rendering zeigt einen Teil des UI nur unter einer Bedingung, zum Beispiel "- DONE" nur bei erledigten Workouts.
 
 - *App.tsx*
 
@@ -253,8 +277,7 @@ if (workouts.length === 0) {
 | `&&` | ein Element wird gerendert oder nicht |
 | Ternary | es gibt zwei Varianten |
 
-- **Truthiness**: `workouts.length && ...` rendert bei leerer Liste `0`, richtig ist `workouts.length > 0 && ...`.
-- **Statement**: `if` ist ein Statement und in `{ }` nicht erlaubt, darum `&&` und Ternary.
+- **`&&`**: ist die linke Seite `true`, rendert React die rechte Seite, sonst nichts.
 
 # Teil C: State
 
@@ -282,11 +305,11 @@ Wir ändern den State, und React ändert das UI !
 | `title` | nein | ändert sich nie, eine Konstante reicht |
 | Anzahl der Workouts | derived | Derived State: `workouts.length` |
 
-State ist nur, was sich ändert und sich nicht aus anderem State berechnen lässt.
+- **Minimal State**: State ist nur, was sich ändert und sich nicht aus anderem State berechnen lässt.
 
 ## 10. useState
 
-Eine Funktion vergisst ihre Variablen nach jedem Aufruf. `useState` speichert den Wert zwischen den Renders.
+Eine lokale Variable überlebt den nächsten Render nicht, und ihre Änderung löst keinen Re-Render aus. Darum `useState`.
 
 - *App.tsx*
 
@@ -308,8 +331,8 @@ function handleWorkoutToggle(id: string) {
 }
 ```
 
-- **`useState`**: gibt den aktuellen Wert und die Setter Function zurück, `initialWorkouts` ist der Initial State.
-- **Hook**: eine Funktion mit dem Präfix `use`. React verwaltet ihren State außerhalb der Komponente.
+- **`useState`**: React merkt sich den Wert zwischen den Renders, die Setter Function löst den Re-Render aus.
+- **Hook**: eine Funktion von React, die mit `use` beginnt. `useState` ist unser erster Hook.
 - **Rules of Hooks**: nur auf dem Top Level, nie in `if`, Schleife oder Event Handler.
 
 ## 11. Render und Commit
@@ -398,7 +421,7 @@ setWorkouts(workouts.map(workout =>   // so schon: neues Array, neue Referenz, R
 
 ## 13. Lifting State Up
 
-`WorkoutList` zeigt die Workouts, `AddWorkout` wird welche hinzufügen. Darum liegt der State im Parent `App`.
+Brauchen zwei Komponenten denselben State, wandert er in den gemeinsamen Parent. Bei uns brauchen `WorkoutList` und `AddWorkout` die Workouts, darum liegt er in `App`.
 
 - *Component Tree*
 

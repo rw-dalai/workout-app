@@ -4,6 +4,8 @@ Das Warum zu den Schritten im [Walkthrough](walkthrough.md). Alle Beispiele komm
 
 # Teil A: Bausteine
 
+> *Woraus besteht das UI?*
+
 ## 1. Warum React
 
 In Plain JavaScript bauen wir den DOM imperativ auf: Schleifen, `if`, `createElement` und Event Listener.
@@ -172,7 +174,9 @@ Ohne Komponenten wäre das UI eine einzige Funktion. Darum zerlegen wir das Mock
 | dasselbe Markup mehrfach kopiert | **Reuse**: einmal schreiben, mehrfach verwenden |
 | Markup, Logik und State vermischt | **Encapsulation**: jede Komponente kapselt ihr Markup, ihre Logik und ihren State |
 
-# Teil B: Statisches UI
+# Teil B: Daten anzeigen
+
+> *Wie kommen Daten ins UI?*
 
 ## 6. Props: Daten nach unten
 
@@ -280,6 +284,8 @@ if (workouts.length === 0) {
 - **`&&`**: ist die linke Seite `true`, rendert React die rechte Seite, sonst nichts.
 
 # Teil C: State
+
+> *Wie ändern sich die Daten?*
 
 ## 9. State
 
@@ -435,6 +441,8 @@ App                owns the state: workouts
 - **Single Owner**: nur `App` ruft `setWorkouts` auf.
 
 # Teil D: Interaktion
+
+> *Wie löst der User die Änderung aus?*
 
 ## 14. Event Handling
 

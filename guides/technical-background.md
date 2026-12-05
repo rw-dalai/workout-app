@@ -609,11 +609,17 @@ Ein Controlled Input ohne `onChange` lässt sich nicht bedienen, React meldet da
 
 ## 17. Forms: React Hook Form und Zod
 
-Ein Titel braucht mindestens drei Zeichen: Zod validiert, React Hook Form verwaltet das Formular.
+Ein Titel braucht mindestens drei Zeichen. Zod sagt, **was** gültig ist, React Hook Form sagt, **wann** validiert wird.
 
 ```bash
 npm install react-hook-form zod @hookform/resolvers
 ```
+
+| Package | Aufgabe |
+|---|---|
+| `zod` | das Schema: **was** ist gültig, zum Beispiel "mindestens 3 Zeichen" |
+| `react-hook-form` | das Formular: **wann** wird validiert, dazu die Werte und die Fehler |
+| `@hookform/resolvers` | verbindet die zwei |
 
 ### Zod: das Schema
 

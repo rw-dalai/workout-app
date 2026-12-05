@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# Workout App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Ein kleiner Workout Tracker, um React Schritt für Schritt zu lernen
 
-Currently, two official plugins are available:
+## Heute
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<img src="guides/_assets/workout-app.png" alt="Workout App ohne Styling" width="600">
 
-## React Compiler
+## Bald ...
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<img src="guides/_assets/workout-app-preview.gif" alt="Workout App am Handy und am Desktop" width="100%">
 
-## Expanding the Oxlint configuration
+## Guides
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+| Guide | Inhalt |
+|---|---|
+| [Walkthrough](guides/walkthrough.md) | Baut die App Schritt für Schritt, mit dem Code zu jedem Schritt |
+| [Technical Background](guides/technical-background.md) | erklärt die React Konzepte hinter jedem Schritt |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

@@ -235,6 +235,8 @@ function WorkoutList(props: WorkoutListProps) {
 
 Aus einem Array wird mit `map` eine Liste im UI. Ändert sich die Liste, erkennt React am `key`, welches Element neu, gelöscht oder gleich geblieben ist.
 
+### map mit key
+
 - *App.tsx*
 
 ```tsx
@@ -250,6 +252,24 @@ Aus einem Array wird mit `map` eine Liste im UI. Ändert sich die Liste, erkennt
 - **List Rendering**: `map` macht aus jedem Workout ein JSX Element.
 - **`key`**: identifiziert ein Element in der Liste. Eindeutig und stabil, darum die `id` des Workouts.
 - **Efficient**: mit dem `key` ändert React nur das betroffene Element im DOM, nicht die ganze Liste.
+
+### map ohne key
+
+Fehlt der `key`, rendert React die Liste trotzdem und meldet es in der Konsole.
+
+- *App.tsx*
+
+```tsx
+{
+  workouts.map(workout =>
+    <div className="workout-list-elem">
+      ...
+    </div>
+  )
+}
+```
+
+![React Warnung in der Konsole](_assets/key-console.png)
 
 ## 8. Conditional Rendering
 

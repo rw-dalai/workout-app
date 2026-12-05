@@ -1,15 +1,24 @@
+/* MOBILE */
 main {
-
     display: flex;
     flex-direction: column;
-    /*justify-content: center;*/
+    /*justify-content: start;*/
+    /*align-items: center;*/
     gap: 32px;
 }
 
-@media (min-width: 768px) {
+.workout-list-elem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
 
+
+/* TABLET DESKTOP */
+@media (min-width: 768px) {
     main {
         flex-direction: row;
-
     }
 }
+

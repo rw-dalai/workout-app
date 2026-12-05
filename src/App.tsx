@@ -1,61 +1,124 @@
+import {useState} from "react";
+
 type Workout = {
   id: string,
   title: string,
   done: boolean,
 }
 
+const initialWorkouts: Workout[] = [
+  {id: "1", title: "Push Ups", done: false},
+  {id: "2", title: "Sleeping", done: true},
+];
+
 export function App() {
-// TODO array von workouts
-  const foobar: Workout[] = [{ id: "1", title: "Schlafen", done: false } ]
+  const title = "Workout List";
+
+  const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
+
+  function handleWorkoutToggle(id: string) {
+    setWorkouts(workouts.map(workout =>
+      // only update the 'one' workout
+      workout.id === id
+        ? {...workout, done: !workout.done}
+        // others dont update
+        : workout)
+    );
+  }
+
 
   return (
     <main>
-      <WorkoutList workouts={foobar}></WorkoutList>
-      <AddWorkout></AddWorkout>
+
+      <WorkoutList
+        title={title}
+        workouts={workouts}
+        onWorkoutToggle={handleWorkoutToggle}/>
+
+      <AddWorkout/>
     </main>
   )
 }
 
-// props.workouts
-function WorkoutList(props) {
-  const workouts = props.workouts;
+type WorkoutListProps = {
+  workouts: Workout[],
+  title: string,
+  onWorkoutToggle: (id: string) => void
+}
+
+
+// function WorkoutList(props: WorkoutListProps) {
+//   const title = props.title;
+//   const workouts = props.workouts;
+//   const workoutToggle = props.onWorkoutToggle;
+function WorkoutList({workouts, title, onWorkoutToggle}: WorkoutListProps) {
+
+  // function handleWorkoutDone(id: string) {
+  //   onWorkoutToggle(id);
+  // }
+
+  // No workouts available
+  if (workouts.length === 0) {
+    return (
+      <section>
+        <h2>{title}</h2>
+        <p>No workouts available</p>
+      </section>
+    )
+  }
 
   return (
     <section>
+      <h2>{title}</h2>
+      {
+        workouts.map(workout =>
+          <div key={workout.id} className="workout-list-elem">
 
-      <h2>Workout List</h2>
+            <input type="checkbox"
+               id={workout.id}
+               checked={workout.done}
+               onChange={() => onWorkoutToggle(workout.id)}/>
 
-      {/*{workouts.map()}*/}
+            <label htmlFor={workout.id}>{workout.title}</label>
+            {workout.done && <span> - DONE</span>}
 
-      <div>
-        <input id="1" type="checkbox"/>
-        <label htmlFor="1">Schlafen</label>
-        <button type="button" aria-label="Delete">❌</button>
-
-      </div>
-
-
+            <button type="button" aria-label="Delete">❌</button>
+          </div>
+        )
+      }
     </section>
-
-  )
-
+  );
 }
 
 function AddWorkout() {
+
+  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
+    console.log("Button is clicked", event.target);
+  }
+
+  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    // hey browser ! dont submit the form to the server !
+    event.preventDefault();
+    console.log("Form is submitted", event.target);
+  }
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    console.log("Input has changed", event.target.value);
+  }
+
   return (
     <section>
-
       <h2>New Workout</h2>
-      <form>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="title">Title</label>
+        <input id="title" type="text" onChange={handleChange}/>
 
-        <label htmlFor="">Title of Workout</label>
-        <input type="text"/>
+        {/* Use the type=submit*/}
+        {/*<button onClick={handleClick} type="submit">Add</button>*/}
 
-        <button type="submit">Add</button>
-
+        {/* This is only for demo */}
+        <button onClick={handleClick} type="button">Add</button>
       </form>
-
     </section>
   )
-
 }

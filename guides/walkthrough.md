@@ -239,7 +239,7 @@ function AddWorkout() {
 
 Aus den hardcoded Workouts wird ein typisiertes Array. `App` übergibt es als Prop, `map` rendert es.
 
-📖 Nachlesen: [Props](technical-background.md#6-props-daten-nach-unten), [Listen und key](technical-background.md#7-listen-und-key)
+📖 Nachlesen: [Props](technical-background.md#7-props-daten-nach-unten), [Lists und key](technical-background.md#8-lists-und-key)
 
 - *App.tsx*
 
@@ -317,7 +317,7 @@ function WorkoutList({title, workouts}: WorkoutListProps) {
 
 Die Liste soll sich ändern können, also wird sie zu State.
 
-📖 Nachlesen: [State](technical-background.md#9-state), [Conditional Rendering](technical-background.md#8-conditional-rendering)
+📖 Nachlesen: [State](technical-background.md#13-state), [Conditional Rendering](technical-background.md#9-conditional-rendering)
 
 - *App.tsx*
 
@@ -375,7 +375,7 @@ function WorkoutList({title, workouts}: WorkoutListProps) {
 
 Die Checkbox setzt `done`. Ein erledigtes Workout zeigt zusätzlich "- DONE".
 
-📖 Nachlesen: [Callbacks](technical-background.md#15-callbacks-events-nach-oben), [Controlled und Uncontrolled Inputs](technical-background.md#16-controlled-und-uncontrolled-inputs)
+📖 Nachlesen: [Callbacks](technical-background.md#18-callbacks-events-nach-oben), [Controlled und Uncontrolled Inputs](technical-background.md#19-controlled-und-uncontrolled-inputs)
 
 - *App.tsx*
 
@@ -449,7 +449,7 @@ function WorkoutList({title, workouts, onWorkoutToggle}: WorkoutListProps) {
 
 `AddWorkout` reagiert auf drei Events. Vorerst schreibt jeder Event Handler nur in die Konsole.
 
-📖 Nachlesen: [Event Handling](technical-background.md#14-event-handling)
+📖 Nachlesen: [Event Handler](technical-background.md#10-event-handler-onclick), [Form Submit](technical-background.md#12-form-submit-onsubmit)
 
 - *App.tsx*
 

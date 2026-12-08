@@ -135,14 +135,14 @@ export function App() {
         <h2>Workout List</h2>
 
         <div>
-          <input type="checkbox" id="1"/>
-          <label htmlFor="1">Push Ups</label>
+          <input type="checkbox" id="workout-1"/>
+          <label htmlFor="workout-1">Push Ups</label>
           <button type="button" aria-label="Delete">❌</button>
         </div>
 
         <div>
-          <input type="checkbox" id="2"/>
-          <label htmlFor="2">Sleeping</label>
+          <input type="checkbox" id="workout-2"/>
+          <label htmlFor="workout-2">Sleeping</label>
           <button type="button" aria-label="Delete">❌</button>
         </div>
       </section>
@@ -200,14 +200,14 @@ function WorkoutList() {
       <h2>Workout List</h2>
 
       <div>
-        <input type="checkbox" id="1"/>
-        <label htmlFor="1">Push Ups</label>
+        <input type="checkbox" id="workout-1"/>
+        <label htmlFor="workout-1">Push Ups</label>
         <button type="button" aria-label="Delete">❌</button>
       </div>
 
       <div>
-        <input type="checkbox" id="2"/>
-        <label htmlFor="2">Sleeping</label>
+        <input type="checkbox" id="workout-2"/>
+        <label htmlFor="workout-2">Sleeping</label>
         <button type="button" aria-label="Delete">❌</button>
       </div>
     </section>
@@ -245,14 +245,15 @@ Aus den hardcoded Workouts wird ein typisiertes Array. `App` übergibt es als Pr
 
 ```tsx
 type Workout = {
-  id: string,
+  // changed from string to number: the backend gives every workout a numeric id
+  id: number,
   title: string,
   done: boolean,
 }
 
 const initialWorkouts: Workout[] = [
-  {id: "1", title: "Push Ups", done: false},
-  {id: "2", title: "Sleeping", done: true},
+  {id: 1, title: "Push Ups", done: false},
+  {id: 2, title: "Sleeping", done: true},
 ];
 
 export function App() {
@@ -284,8 +285,8 @@ function WorkoutList({title, workouts}: WorkoutListProps) {
         // RENDER: map turns every workout into one <div> (Workout -> JSX), the key tells React which one is which
         workouts.map(workout =>
           <div key={workout.id} className="workout-list-elem">
-            <input type="checkbox" id={workout.id}/>
-            <label htmlFor={workout.id}>{workout.title}</label>
+            <input type="checkbox" id={`workout-${workout.id}`}/>
+            <label htmlFor={`workout-${workout.id}`}>{workout.title}</label>
             <button type="button" aria-label="Delete">❌</button>
           </div>
         )
@@ -386,7 +387,7 @@ export function App() {
   const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
 
   // UPDATE: map goes through all workouts and returns a new array of the same length
-  function handleWorkoutToggle(id: string) {
+  function handleWorkoutToggle(id: number) {
     setWorkouts(workouts.map(workout =>
       // map: Workout -> Workout
       //   the workout with this id -> a copy with done flipped
@@ -413,7 +414,7 @@ export function App() {
 type WorkoutListProps = {
   title: string,
   workouts: Workout[],
-  onWorkoutToggle: (id: string) => void,   // typed as a function!
+  onWorkoutToggle: (id: number) => void,   // typed as a function!
 }
 
 function WorkoutList({title, workouts, onWorkoutToggle}: WorkoutListProps) {
@@ -424,11 +425,11 @@ function WorkoutList({title, workouts, onWorkoutToggle}: WorkoutListProps) {
 
             {/* STATE: controlled checkbox, checked comes from state, every change goes to App */}
             <input type="checkbox"
-               id={workout.id}
+               id={`workout-${workout.id}`}
                checked={workout.done}
                onChange={() => onWorkoutToggle(workout.id)}/>
 
-            <label htmlFor={workout.id}>{workout.title}</label>
+            <label htmlFor={`workout-${workout.id}`}>{workout.title}</label>
 
             {/* RENDER: conditional rendering, only if done */}
             {workout.done && <span> - DONE</span>}

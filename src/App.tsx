@@ -1,14 +1,15 @@
 import {useState} from "react";
 
 type Workout = {
-  id: string,
+  // changed from string to number: the backend gives every workout a numeric id
+  id: number,
   title: string,
   done: boolean,
 }
 
 const initialWorkouts: Workout[] = [
-  {id: "1", title: "Push Ups", done: false},
-  {id: "2", title: "Sleeping", done: true},
+  {id: 1, title: "Push Ups", done: false},
+  {id: 2, title: "Sleeping", done: true},
 ];
 
 export function App() {
@@ -16,7 +17,7 @@ export function App() {
 
   const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
 
-  function handleWorkoutToggle(id: string) {
+  function handleWorkoutToggle(id: number) {
     setWorkouts(workouts.map(workout =>
       // only update the 'one' workout
       workout.id === id
@@ -43,7 +44,7 @@ export function App() {
 type WorkoutListProps = {
   workouts: Workout[],
   title: string,
-  onWorkoutToggle: (id: string) => void
+  onWorkoutToggle: (id: number) => void
 }
 
 
@@ -53,7 +54,7 @@ type WorkoutListProps = {
 //   const workoutToggle = props.onWorkoutToggle;
 function WorkoutList({workouts, title, onWorkoutToggle}: WorkoutListProps) {
 
-  // function handleWorkoutDone(id: string) {
+  // function handleWorkoutDone(id: number) {
   //   onWorkoutToggle(id);
   // }
 
@@ -75,11 +76,11 @@ function WorkoutList({workouts, title, onWorkoutToggle}: WorkoutListProps) {
           <div key={workout.id} className="workout-list-elem">
 
             <input type="checkbox"
-               id={workout.id}
+               id={`workout-${workout.id}`}
                checked={workout.done}
                onChange={() => onWorkoutToggle(workout.id)}/>
 
-            <label htmlFor={workout.id}>{workout.title}</label>
+            <label htmlFor={`workout-${workout.id}`}>{workout.title}</label>
             {workout.done && <span> - DONE</span>}
 
             <button type="button" aria-label="Delete">❌</button>

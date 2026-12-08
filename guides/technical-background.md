@@ -16,7 +16,7 @@ In Plain JavaScript bauen wir den DOM imperativ auf: Schleifen, `if`, `createEle
 <div id="list"></div>
 
 <script>
-  const workouts = [{id: "1", title: "Push Ups", done: false}];
+  const workouts = [{id: 1, title: "Push Ups", done: false}];
 
   function render() {
 
@@ -493,7 +493,7 @@ Eine lokale Variable überlebt den nächsten Render nicht, und ihre Änderung l�
 // so nicht: a local variable
 let workouts: Workout[] = initialWorkouts;
 
-function handleWorkoutToggle(id: string) {
+function handleWorkoutToggle(id: number) {
   workouts = workouts.map(...);     // 1. no re-render, the UI stays the same
 }                                   // 2. on the next render it is initialWorkouts again
 ```
@@ -502,7 +502,7 @@ function handleWorkoutToggle(id: string) {
 // so schon: state
 const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
 
-function handleWorkoutToggle(id: string) {
+function handleWorkoutToggle(id: number) {
   setWorkouts(workouts.map(...));   // triggers a re-render, React keeps the value
 }
 ```
@@ -536,7 +536,7 @@ In einem Render ist der State fix, wie ein Foto. `setWorkouts` ändert nicht die
 - *App.tsx*
 
 ```tsx
-function handleWorkoutToggle(id: string) {
+function handleWorkoutToggle(id: number) {
   setWorkouts(workouts.map(...));
 
   console.log(workouts);   // still the old array
@@ -604,7 +604,7 @@ Der State gehört `App`. Damit `WorkoutList` ein Workout abhaken kann, übergibt
 
 ```tsx
 // 1. App writes the function, only App knows how to update the state
-function handleWorkoutToggle(id: string) {
+function handleWorkoutToggle(id: number) {
   setWorkouts(workouts.map(...));
 }
 
@@ -618,7 +618,7 @@ function handleWorkoutToggle(id: string) {
 type WorkoutListProps = {
   title: string,
   workouts: Workout[],
-  onWorkoutToggle: (id: string) => void,
+  onWorkoutToggle: (id: number) => void,
 }
 
 // 4. WorkoutList calls the function, the id travels up as the argument
@@ -922,12 +922,12 @@ TypeScript ist JavaScript mit Typen. Der Editor meldet Fehler schon beim Schreib
 
 ```ts
 type Workout = {
-  id: string,
+  id: number,
   title: string,
   done: boolean,
 }
 
-const workout: Workout = {id: "1", title: "Push Ups"};   // error: done is missing
+const workout: Workout = {id: 1, title: "Push Ups"};   // error: done is missing
 ```
 
 - **Type**: beschreibt die Form eines Objekts: welche Properties es hat und welchen Typ jedes hat.
@@ -953,7 +953,7 @@ function WorkoutList({title, workouts}: WorkoutListProps) { ... }
 
 ```ts
 type WorkoutListProps = {
-  onWorkoutToggle: (id: string) => void,
+  onWorkoutToggle: (id: number) => void,
 }
 ```
 

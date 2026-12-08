@@ -720,7 +720,7 @@ npm install react-hook-form zod @hookform/resolvers
 // FORM: the schema says what is valid
 const workoutSchema = z.object({
   title: z.string().trim().min(3, "At least 3 characters are required"),
-})
+});
 
 // FORM: the type comes from the schema
 type WorkoutFormData = z.infer<typeof workoutSchema>;   // { title: string }
@@ -738,15 +738,15 @@ type WorkoutFormData = z.infer<typeof workoutSchema>;   // { title: string }
 function AddWorkout() {
 
   // FORM: React Hook Form holds the values of the form, we need no useState
-  const { register, formState, reset, handleSubmit } = useForm<WorkoutFormData>({
+  const {register, formState, reset, handleSubmit} = useForm<WorkoutFormData>({
     // FORM: Zod says WHAT is valid, mode says WHEN we validate
     resolver: zodResolver(workoutSchema),
     mode: "onTouched",
-    defaultValues: { title: "" },
-  })
+    defaultValues: {title: ""},
+  });
 
   // FORM: only called if the data is valid
-  function onSubmit(data: WorkoutFormData) {
+  function handleValidSubmit(data: WorkoutFormData) {
     console.log("Form is submitted", data.title);
     reset();
   }
@@ -754,7 +754,7 @@ function AddWorkout() {
   return (
     <section>
       <h2>New Workout</h2>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(handleValidSubmit)}>
         <label htmlFor="title">Title</label>
         {/* FORM: register connects the input element to React Hook Form */}
         <input id="title" type="text" {...register("title")}/>
@@ -768,9 +768,30 @@ function AddWorkout() {
 
 - **`register("title")`**: verbindet das `<input>` mit dem Formular. Das Input bleibt uncontrolled.
 - **`formState.errors`**: die Validation Errors je Feld.
-- **`handleSubmit(onSubmit)`**: ruft `preventDefault` auf, validiert und ruft `onSubmit` nur mit gültigen Daten auf.
+- **`handleSubmit(handleValidSubmit)`**: verbindet das Submit Event mit unserem Handler. Der Ablauf steht im nächsten Abschnitt.
 - **`reset()`**: setzt alle Felder auf die `defaultValues` zurück.
 - **`mode: "onTouched"`**: validiert beim ersten Blur, danach bei jedem Change.
+
+### Submit: der Ablauf
+
+Der User tippt einen Titel und klickt auf Add. Bis unsere Funktion läuft, sind es fünf Schritte.
+
+- *App.tsx*
+
+```tsx
+<form onSubmit={handleSubmit(handleValidSubmit)}>
+```
+
+| Schritt | Was passiert |
+|---|---|
+| 1. Render | `handleSubmit(handleValidSubmit)` liefert eine neue Funktion, sie hängt an `onSubmit` |
+| 2. Klick | der User klickt auf Add oder drückt Enter, der Browser löst `submit` aus |
+| 3. Submit | React ruft die Funktion aus Schritt 1 mit dem Event auf |
+| 4. Prüfen | React Hook Form ruft `preventDefault` auf und prüft die Werte gegen das Schema |
+| 5. Gültig | React Hook Form ruft `handleValidSubmit` mit den Daten auf, nicht mit dem Event |
+| 5. Ungültig | React Hook Form füllt `formState.errors`, unsere Funktion läuft nicht |
+
+- **Vergleich mit Kapitel 12**: dort schreiben wir `preventDefault` und die Prüfung selbst, hier macht beides React Hook Form.
 
 ### Geht es auch ohne Zod?
 

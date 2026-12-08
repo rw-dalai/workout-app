@@ -782,6 +782,8 @@ Der User tippt einen Titel und klickt auf Add. Bis unsere Funktion läuft, sind 
 <form onSubmit={handleSubmit(handleValidSubmit)}>
 ```
 
+![Vom Klick bis zum Handler](_assets/react-hook-form-submit.png)
+
 | Schritt | Was passiert |
 |---|---|
 | 1. Render | `handleSubmit(handleValidSubmit)` liefert eine neue Funktion, sie hängt an `onSubmit` |

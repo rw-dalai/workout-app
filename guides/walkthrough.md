@@ -113,7 +113,7 @@ Zuerst das UI ohne Logik: alles in `App`, die Daten hardcoded.
 
 <img src="_assets/react-static.png" alt="Static Version mit HTML Elementen" width="80%">
 
-- *App.tsx*
+- *App.tsx, die Liste*
 
 ```tsx
 export function App() {
@@ -135,7 +135,14 @@ export function App() {
           <button type="button" aria-label="Delete">❌</button>
         </div>
       </section>
+```
 
+- **`htmlFor` und `id`**: verbinden Label und Input, ein Klick auf das Label setzt die Checkbox.
+- **`aria-label`**: der Accessible Name des Buttons, weil er nur ein Symbol zeigt.
+
+- *App.tsx, das Formular*
+
+```tsx
       <section>
         <h2>New Workout</h2>
 
@@ -152,8 +159,6 @@ export function App() {
 ```
 
 - **Static Version**: nur JSX, kein State, keine Props.
-- **`htmlFor` und `id`**: verbinden Label und Input, ein Klick auf das Label setzt die Checkbox.
-- **`aria-label`**: der Accessible Name des Buttons, weil er nur ein Symbol zeigt.
 
 ✅ **Checkpoint:** Zwei Workouts und ein Formular. Die Buttons haben noch keinen Event Handler.
 
@@ -171,7 +176,9 @@ App
 └── AddWorkout     the form for a new workout
 ```
 
-- *App.tsx*
+- **Separation of Concerns**: `WorkoutList` zeigt an, `AddWorkout` nimmt entgegen, `App` verbindet beide.
+
+- *App.tsx, `App`*
 
 ```tsx
 export function App() {
@@ -182,7 +189,13 @@ export function App() {
     </main>
   )
 }
+```
 
+- **Named Export**: nur `App` braucht `export`, die anderen zwei werden in derselben Datei verwendet.
+
+- *App.tsx, `WorkoutList`*
+
+```tsx
 function WorkoutList() {
   return (
     <section>
@@ -202,7 +215,13 @@ function WorkoutList() {
     </section>
   )
 }
+```
 
+- **Function Component**: eine Funktion in PascalCase, die JSX zurückgibt.
+
+- *App.tsx, `AddWorkout`*
+
+```tsx
 function AddWorkout() {
   return (
     <section>
@@ -218,9 +237,7 @@ function AddWorkout() {
 }
 ```
 
-- **Function Component**: eine Funktion in PascalCase, die JSX zurückgibt.
-- **Separation of Concerns**: `WorkoutList` zeigt an, `AddWorkout` nimmt entgegen, `App` verbindet beide.
-- **Named Export**: nur `App` braucht `export`, die anderen zwei werden in derselben Datei verwendet.
+- **Dasselbe JSX wie vorher**: Es ist nur umgezogen, jede Komponente hat jetzt eine Aufgabe.
 
 ✅ **Checkpoint:** Das UI ist unverändert. Die React DevTools zeigen unter `App` zwei Child Components.
 
@@ -230,7 +247,7 @@ Aus den hardcoded Workouts wird ein typisiertes Array. `App` übergibt es als Pr
 
 📖 Nachlesen: [Props](technical-background.md#7-props-daten-nach-unten), [Lists und key](technical-background.md#8-lists-und-key)
 
-- *App.tsx*
+- *App.tsx, der Typ und die Daten*
 
 ```tsx
 type Workout = {
@@ -244,7 +261,13 @@ const initialWorkouts: Workout[] = [
   {id: 1, title: "Push Ups", done: false},
   {id: 2, title: "Sleeping", done: true},
 ];
+```
 
+- **Typisiertes Array**: `Workout[]` sagt, wie jedes Element aussieht. Ein Tippfehler fällt sofort auf.
+
+- *App.tsx, `App`*
+
+```tsx
 export function App() {
   const title = "Workout List";
 
@@ -259,7 +282,13 @@ export function App() {
     </main>
   )
 }
+```
 
+- **Props**: `App` übergibt `title` und `workouts` an `WorkoutList`, als ein Props Object.
+
+- *App.tsx, `WorkoutList`*
+
+```tsx
 // PROPS: the input of a component, like the parameters of a function (always an object!)
 type WorkoutListProps = {
   title: string,
@@ -285,6 +314,10 @@ function WorkoutList({title, workouts}: WorkoutListProps) {
 }
 ```
 
+- **Destructuring**: `{title, workouts}` liest die Werte aus dem Props Object.
+- **`map`**: erzeugt aus jedem Workout ein JSX Element.
+- **`key`**: identifiziert das Element. Er muss eindeutig sein, darum die `id`.
+
 - *index.css*
 
 ```css
@@ -296,10 +329,7 @@ function WorkoutList({title, workouts}: WorkoutListProps) {
 }
 ```
 
-- **Props**: `App` übergibt `title` und `workouts` an `WorkoutList`, als ein Props Object.
-- **Destructuring**: `{title, workouts}` liest die Werte aus dem Props Object.
-- **`map`**: erzeugt aus jedem Workout ein JSX Element.
-- **`key`**: identifiziert das Element. Er muss eindeutig sein, darum die `id`.
+- **Eine Zeile je Workout**: Checkbox, Titel und Button stehen nebeneinander.
 
 ✅ **Checkpoint:** Zwei Workouts. Ein drittes in `initialWorkouts` erscheint sofort in der Liste.
 
@@ -309,7 +339,7 @@ Die Liste soll sich ändern können, also wird sie zu State.
 
 📖 Nachlesen: [State](technical-background.md#13-state), [Conditional Rendering](technical-background.md#9-conditional-rendering)
 
-- *App.tsx*
+- *App.tsx, `App`*
 
 ```tsx
 import {useState} from "react";
@@ -332,9 +362,10 @@ export function App() {
 }
 ```
 
-Eine leere Liste bekommt in `WorkoutList` einen Early Return:
+- **`useState`**: gibt den aktuellen Wert und die Setter Function zurück.
+- **Initial State**: `initialWorkouts` gilt nur für den ersten Render.
 
-- *App.tsx*
+- *App.tsx, `WorkoutList`*
 
 ```tsx
 function WorkoutList({title, workouts}: WorkoutListProps) {
@@ -355,8 +386,6 @@ function WorkoutList({title, workouts}: WorkoutListProps) {
 }
 ```
 
-- **`useState`**: gibt den aktuellen Wert und die Setter Function zurück.
-- **Initial State**: `initialWorkouts` gilt nur für den ersten Render.
 - **Early Return**: der Sonderfall "leere Liste" wird zuerst behandelt.
 
 ✅ **Checkpoint:** Das UI ist unverändert. Mit `useState<Workout[]>([])` erscheint "No workouts available".
@@ -367,14 +396,9 @@ Die Checkbox setzt `done`. Ein erledigtes Workout zeigt zusätzlich "- DONE".
 
 📖 Nachlesen: [Callbacks](technical-background.md#18-callbacks-events-nach-oben), [Controlled und Uncontrolled Inputs](technical-background.md#19-controlled-und-uncontrolled-inputs)
 
-- *App.tsx*
+- *App.tsx, der Handler in `App`*
 
 ```tsx
-export function App() {
-  const title = "Workout List";
-
-  const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
-
   // UPDATE: map goes through all workouts and returns a new array of the same length
   function handleWorkoutToggle(id: number) {
     setWorkouts(workouts.map(workout =>
@@ -386,20 +410,21 @@ export function App() {
         : workout)
     );
   }
+```
 
-  return (
-    <main>
+- **`map` für Update**: gleiche Länge, das Workout mit dieser `id` wird durch eine Kopie mit neuem `done` ersetzt.
+
+- *App.tsx, die Prop*
+
+```tsx
       {/* PROPS: data goes down, events go up (callback) */}
       <WorkoutList
         title={title}
         workouts={workouts}
         onWorkoutToggle={handleWorkoutToggle}/>
+```
 
-      <AddWorkout/>
-    </main>
-  )
-}
-
+```tsx
 type WorkoutListProps = {
   title: string,
   workouts: Workout[],
@@ -407,8 +432,13 @@ type WorkoutListProps = {
 }
 
 function WorkoutList({title, workouts, onWorkoutToggle}: WorkoutListProps) {
-  ...
+```
 
+- **Callback**: `WorkoutList` ruft nur `onWorkoutToggle` auf, den State ändert `App` in `handleWorkoutToggle`.
+
+- *App.tsx, die Checkbox in `WorkoutList`*
+
+```tsx
         workouts.map(workout =>
           <div key={workout.id} className="workout-list-elem">
 
@@ -428,8 +458,6 @@ function WorkoutList({title, workouts, onWorkoutToggle}: WorkoutListProps) {
         )
 ```
 
-- **Callback**: `WorkoutList` ruft nur `onWorkoutToggle` auf, den State ändert `App` in `handleWorkoutToggle`.
-- **`map` für Update**: gleiche Länge, das Workout mit dieser `id` wird durch eine Kopie mit neuem `done` ersetzt.
 - **Controlled Checkbox**: `checked` kommt aus dem State, `onChange` ruft den Callback auf.
 - **Arrow Function**: `() => onWorkoutToggle(workout.id)` wird erst beim Klick aufgerufen und übergibt die `id`.
 
@@ -441,11 +469,9 @@ function WorkoutList({title, workouts, onWorkoutToggle}: WorkoutListProps) {
 
 📖 Nachlesen: [Event Handler](technical-background.md#10-event-handler-onclick), [Form Submit](technical-background.md#12-form-submit-onsubmit)
 
-- *App.tsx*
+- *App.tsx, Klick und Eingabe in `AddWorkout`*
 
 ```tsx
-function AddWorkout() {
-
   // EVENT: click on the button
   function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
     console.log("Button is clicked", event.target);
@@ -455,14 +481,27 @@ function AddWorkout() {
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
     console.log("Input has changed", event.target.value);
   }
+```
 
+- **Event Handler**: eine Funktion `handle...`, die React beim Event aufruft.
+- **Event Object**: der Parameter des Handlers, `event.target.value` ist der Text im Input.
+
+- *App.tsx, der Submit in `AddWorkout`*
+
+```tsx
   // EVENT: the form is submitted
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     // hey browser! dont submit the form to the server!
     event.preventDefault();
     console.log("Form is submitted", event.target);
   }
+```
 
+- **`event.preventDefault()`**: verhindert den Page Reload beim Submit.
+
+- *App.tsx, das JSX in `AddWorkout`*
+
+```tsx
   return (
     <section>
       <h2>New Workout</h2>
@@ -473,12 +512,8 @@ function AddWorkout() {
       </form>
     </section>
   )
-}
 ```
 
-- **Event Handler**: eine Funktion `handle...`, die React beim Event aufruft.
-- **Event Object**: der Parameter des Handlers, `event.target.value` ist der Text im Input.
-- **`event.preventDefault()`**: verhindert den Page Reload beim Submit.
 - **`type="submit"`**: Klick und Enter lösen zuerst `click` aus, dann `submit`. Mit `type="button"` gibt es nur `click`.
 
 ✅ **Checkpoint:** Tippen loggt "Input has changed". Ein Klick auf "Add" loggt "Button is clicked", dann "Form is submitted".

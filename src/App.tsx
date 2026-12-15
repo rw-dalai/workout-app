@@ -1,125 +1,56 @@
 import {useState} from "react";
-
-type Workout = {
-  // changed from string to number: the backend gives every workout a numeric id
-  id: number,
-  title: string,
-  done: boolean,
-}
+import type {Workout} from "./workout";
+import {WorkoutList} from "./WorkoutList";
+import {AddWorkout} from "./AddWorkout";
 
 const initialWorkouts: Workout[] = [
-  {id: 1, title: "Push Ups", done: false},
-  {id: 2, title: "Sleeping", done: true},
+  {id: "1", title: "Push Ups", done: false},
+  {id: "2", title: "Sleeping", done: true},
 ];
 
 export function App() {
-  const title = "Workout List";
+  const listTitle = "Workout List";
 
   const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
 
-  function handleWorkoutToggle(id: number) {
+  function handleWorkoutToggle(id: string) {
     setWorkouts(workouts.map(workout =>
-      // only update the 'one' workout
+      // UPDATE: nur das eine Workout ändern
       workout.id === id
         ? {...workout, done: !workout.done}
-        // others dont update
+        // UPDATE: die anderen bleiben, wie sie sind
         : workout)
     );
   }
 
+  // CREATE: der Spread kopiert die alten Workouts in ein neues Array, das neue Workout kommt ans Ende
+  function handleWorkoutAdd(title: string) {
+    // UUID: eine zufällige Id, die praktisch nie zweimal vorkommt
+    const newWorkout: Workout = {id: crypto.randomUUID(), title: title, done: false};
+    setWorkouts([...workouts, newWorkout]);
+  }
+
+  // DELETE: filter liefert ein neues, kürzeres Array ohne das Workout mit dieser Id
+  function handleWorkoutDelete(id: string) {
+    setWorkouts(workouts.filter(workout => workout.id !== id));
+  }
+
+  // CLEAR: ein neues, leeres Array ersetzt die Liste
+  function handleWorkoutsClear() {
+    setWorkouts([]);
+  }
 
   return (
     <main>
-
       <WorkoutList
-        title={title}
+        title={listTitle}
         workouts={workouts}
-        onWorkoutToggle={handleWorkoutToggle}/>
+        onWorkoutToggle={handleWorkoutToggle}
+        onWorkoutDelete={handleWorkoutDelete}
+        onWorkoutsClear={handleWorkoutsClear}/>
 
-      <AddWorkout/>
+      {/* PROPS: der neue Titel kommt über den Callback nach oben */}
+      <AddWorkout onWorkoutAdd={handleWorkoutAdd}/>
     </main>
-  )
-}
-
-type WorkoutListProps = {
-  workouts: Workout[],
-  title: string,
-  onWorkoutToggle: (id: number) => void
-}
-
-
-// function WorkoutList(props: WorkoutListProps) {
-//   const title = props.title;
-//   const workouts = props.workouts;
-//   const workoutToggle = props.onWorkoutToggle;
-function WorkoutList({workouts, title, onWorkoutToggle}: WorkoutListProps) {
-
-  // function handleWorkoutDone(id: number) {
-  //   onWorkoutToggle(id);
-  // }
-
-  // No workouts available
-  if (workouts.length === 0) {
-    return (
-      <section>
-        <h2>{title}</h2>
-        <p>No workouts available</p>
-      </section>
-    )
-  }
-
-  return (
-    <section>
-      <h2>{title}</h2>
-      {
-        workouts.map(workout =>
-          <div key={workout.id} className="workout-list-elem">
-
-            <input type="checkbox"
-               id={`workout-${workout.id}`}
-               checked={workout.done}
-               onChange={() => onWorkoutToggle(workout.id)}/>
-
-            <label htmlFor={`workout-${workout.id}`}>{workout.title}</label>
-            {workout.done && <span> - DONE</span>}
-
-            <button type="button" aria-label="Delete">❌</button>
-          </div>
-        )
-      }
-    </section>
-  );
-}
-
-function AddWorkout() {
-
-  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
-    console.log("Button is clicked", event.target);
-  }
-
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-    // hey browser ! dont submit the form to the server !
-    event.preventDefault();
-    console.log("Form is submitted", event.target);
-  }
-
-  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
-    console.log("Input has changed", event.target.value);
-  }
-
-  return (
-    <section>
-      <h2>New Workout</h2>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="title">Title</label>
-        <input id="title" type="text" onChange={handleChange}/>
-
-        {/* Use the type=submit*/}
-        {/*<button onClick={handleClick} type="submit">Add</button>*/}
-
-        {/* This is only for demo */}
-        <button onClick={handleClick} type="button">Add</button>
-      </form>
-    </section>
   )
 }

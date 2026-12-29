@@ -944,7 +944,7 @@ const initialWorkouts: Workout[] = [
 | Erfolg | `201` mit `{"id": 3, "title": "Leg Day", "done": false}` |
 | Fehler | `400` Titel zu kurz, `409` Titel gibt es schon |
 
-- *api/workouts.ts*
+- *api/workouts.api.ts*
 
 ```ts
 import type {Workout} from "../models/workout";
@@ -975,11 +975,11 @@ export async function createWorkout(title: string): Promise<Workout> {
   // CREATE: zuerst der Server, er vergibt die Id und schickt das neue Workout zurück
   async function handleWorkoutAdd(title: string) {
     try {
-      const created = await createWorkout(title);
-      setWorkouts(current => [...current, created]);
-      console.log("Workout added", created);
-    } catch (e) {
-      console.error("Could not add workout", e);
+      const newWorkout = await createWorkout(title);
+      setWorkouts(current => [...current, newWorkout]);
+      console.log("Workout added", newWorkout);
+    } catch (error) {
+      console.error("Could not add workout", error);
     }
   }
 ```
@@ -1001,7 +1001,7 @@ Ein Request ist angeschlossen, vier fehlen. Jeder folgt demselben Muster wie `PO
 | Löschen | `DELETE /api/workouts/{id}` | `204` ohne Body | `handleWorkoutDelete` |
 | Alle löschen | `DELETE /api/workouts` | `204` ohne Body | `handleWorkoutsClear` |
 
-- **Das Muster**: eine Funktion in `api/workouts.ts`, der Handler wird `async`, `try` mit `await`, dann `setWorkouts(current => ...)`, `catch` mit `console.error`.
+- **Das Muster**: eine Funktion in `api/workouts.api.ts`, der Handler wird `async`, `try` mit `await`, dann `setWorkouts(current => ...)`, `catch` mit `console.error`.
 - **204 hat keinen Body**: Dort gibt es kein `response.json()`.
 - **Offen bleibt das Laden beim Start**: Wann und wo ruft die App `GET` auf? Dazu kommt ein eigenes Kapitel.
 

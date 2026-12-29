@@ -1,8 +1,12 @@
 import {z} from "zod";
 
+// ID: Backend mit Datenbank, sie vergibt die Zahl
+export type WorkoutId = number;
+// ID: Backend ohne Datenbank, ein Text (uuid)
+// export type WorkoutId = string;
+
 export type Workout = {
-  // ID: ein Text, crypto.randomUUID() erzeugt ihn
-  id: string,
+  id: WorkoutId,
   title: string,
   done: boolean,
 }

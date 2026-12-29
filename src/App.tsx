@@ -1,37 +1,44 @@
 import {useState} from "react";
-import type {Workout} from "./workout";
-import {WorkoutList} from "./WorkoutList";
-import {AddWorkout} from "./AddWorkout";
+import {createWorkout} from "./api/workouts.api";
+import type {Workout, WorkoutId} from "./models/workout";
+import {WorkoutList} from "./features/workouts/WorkoutList";
+import {AddWorkout} from "./features/workouts/AddWorkout";
 
 const initialWorkouts: Workout[] = [
-  {id: "1", title: "Push Ups", done: false},
-  {id: "2", title: "Sleeping", done: true},
+  {id: 1, title: "Push Ups", done: false},
+  {id: 2, title: "Sleeping", done: true},
 ];
 
 export function App() {
-  const listTitle = "Workout List";
-
+  // STATE: Daten, die sich ändern und von denen das UI abhängt
   const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
 
-  function handleWorkoutToggle(id: string) {
-    setWorkouts(workouts.map(workout =>
+  // UPDATE: map liefert ein neues Array gleicher Länge, ein Workout wird ersetzt
+  function handleWorkoutToggle(workout: Workout) {
+    const updatedWorkout = {...workout, done: !workout.done};
+
+    setWorkouts(workouts.map(currentWorkout =>
       // UPDATE: nur das eine Workout ändern
-      workout.id === id
-        ? {...workout, done: !workout.done}
+      currentWorkout.id === updatedWorkout.id
+        ? updatedWorkout
         // UPDATE: die anderen bleiben, wie sie sind
-        : workout)
+        : currentWorkout)
     );
   }
 
-  // CREATE: der Spread kopiert die alten Workouts in ein neues Array, das neue Workout kommt ans Ende
-  function handleWorkoutAdd(title: string) {
-    // UUID: eine zufällige Id, die praktisch nie zweimal vorkommt
-    const newWorkout: Workout = {id: crypto.randomUUID(), title: title, done: false};
-    setWorkouts([...workouts, newWorkout]);
+  // CREATE: Pessimistic Update, zuerst antwortet der Server, erst dann ändert sich die Liste
+  async function handleWorkoutAdd(title: string) {
+    try {
+      const newWorkout = await createWorkout(title);
+      setWorkouts(current => [...current, newWorkout]);
+      console.log("Workout added", newWorkout);
+    } catch (error) {
+      console.error("Could not add workout", error);
+    }
   }
 
   // DELETE: filter liefert ein neues, kürzeres Array ohne das Workout mit dieser Id
-  function handleWorkoutDelete(id: string) {
+  function handleWorkoutDelete(id: WorkoutId) {
     setWorkouts(workouts.filter(workout => workout.id !== id));
   }
 
@@ -43,12 +50,10 @@ export function App() {
   return (
     <main>
       <WorkoutList
-        title={listTitle}
         workouts={workouts}
         onWorkoutToggle={handleWorkoutToggle}
         onWorkoutDelete={handleWorkoutDelete}
         onWorkoutsClear={handleWorkoutsClear}/>
-
       {/* PROPS: der neue Titel kommt über den Callback nach oben */}
       <AddWorkout onWorkoutAdd={handleWorkoutAdd}/>
     </main>

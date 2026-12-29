@@ -1,6 +1,6 @@
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {type WorkoutFormData, workoutSchema} from "./workout";
+import {type WorkoutFormData, workoutSchema} from "../../models/workout";
 
 type AddWorkoutProps = {
   onWorkoutAdd: (title: string) => void,
@@ -12,7 +12,7 @@ export function AddWorkout({onWorkoutAdd}: AddWorkoutProps) {
   const {register, formState, reset, handleSubmit} = useForm<WorkoutFormData>({
     // FORM: Zod sagt, WAS gültig ist, mode sagt, WANN wir validieren
     resolver: zodResolver(workoutSchema),
-    mode: "onTouched",
+    mode: "onSubmit",
     defaultValues: {title: ""},
   });
 
@@ -21,6 +21,8 @@ export function AddWorkout({onWorkoutAdd}: AddWorkoutProps) {
     onWorkoutAdd(data.title);
     reset();
   }
+
+  // TODO: reset() läuft auch, wenn der Server ablehnt (409), der getippte Titel ist dann weg
 
   return (
     <section>

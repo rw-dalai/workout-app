@@ -3,7 +3,7 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {type WorkoutFormData, workoutSchema} from "../../models/workout";
 
 type AddWorkoutProps = {
-  onWorkoutAdd: (title: string) => void,
+  onWorkoutAdd: (title: string) => Promise<void>,
 }
 
 export function AddWorkout({onWorkoutAdd}: AddWorkoutProps) {
@@ -17,12 +17,15 @@ export function AddWorkout({onWorkoutAdd}: AddWorkoutProps) {
   });
 
   // FORM: wird nur aufgerufen, wenn die Daten gültig sind
-  function handleValidSubmit(data: WorkoutFormData) {
-    onWorkoutAdd(data.title);
-    reset();
+  async function handleValidSubmit(data: WorkoutFormData) {
+    try {
+      // FORM: erst wenn der Server gespeichert hat, wird das Feld leer
+      await onWorkoutAdd(data.title);
+      reset();
+    } catch {
+      // ERROR: der Titel bleibt stehen, die Meldung steht in der Konsole
+    }
   }
-
-  // TODO: reset() läuft auch, wenn der Server ablehnt (409), der getippte Titel ist dann weg
 
   return (
     <section>
@@ -33,7 +36,8 @@ export function AddWorkout({onWorkoutAdd}: AddWorkoutProps) {
         <input id="title" type="text" {...register("title")}/>
         {formState.errors.title && <p>{formState.errors.title.message}</p>}
 
-        <button type="submit">Add</button>
+        {/* FORM: gesperrt, solange handleValidSubmit auf den Server wartet */}
+        <button type="submit" disabled={formState.isSubmitting}>Add</button>
       </form>
     </section>
   )

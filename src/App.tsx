@@ -1,29 +1,34 @@
 import {useState} from "react";
-import {createWorkout} from "./api/workouts.api";
+import {createWorkout, deleteAllWorkouts, deleteWorkout, updateWorkout} from "./api/workouts.api";
 import type {Workout, WorkoutId} from "./models/workout";
 import {WorkoutList} from "./features/workouts/WorkoutList";
 import {AddWorkout} from "./features/workouts/AddWorkout";
 
-const initialWorkouts: Workout[] = [
-  {id: 1, title: "Push Ups", done: false},
-  {id: 2, title: "Sleeping", done: true},
-];
+type AppProps = {
+  initialWorkouts: Workout[],
+}
 
-export function App() {
-  // STATE: Daten, die sich ändern und von denen das UI abhängt
+export function App({initialWorkouts}: AppProps) {
+  // STATE: der Startwert kommt vom Server. Nach einem await setWorkouts(current => ...), wenn der neue Stand vom alten abhängt
   const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
 
-  // UPDATE: map liefert ein neues Array gleicher Länge, ein Workout wird ersetzt
-  function handleWorkoutToggle(workout: Workout) {
-    const updatedWorkout = {...workout, done: !workout.done};
+  // UPDATE: zuerst der Server, dann kommt das gespeicherte Workout aus der Antwort an die Stelle des alten
+  async function handleWorkoutToggle(workout: Workout) {
+    try {
+      const updatedWorkout = {...workout, done: !workout.done};
+      const savedWorkout = await updateWorkout(updatedWorkout);
 
-    setWorkouts(workouts.map(currentWorkout =>
-      // UPDATE: nur das eine Workout ändern
-      currentWorkout.id === updatedWorkout.id
-        ? updatedWorkout
-        // UPDATE: die anderen bleiben, wie sie sind
-        : currentWorkout)
-    );
+      setWorkouts(current => current.map(currentWorkout =>
+        // UPDATE: nur das eine Workout ändern
+        currentWorkout.id === savedWorkout.id
+          ? savedWorkout
+          // UPDATE: die anderen bleiben, wie sie sind
+          : currentWorkout)
+      );
+      console.log("Workout updated", savedWorkout);
+    } catch (error) {
+      console.error("Could not update workout", error);
+    }
   }
 
   // CREATE: Pessimistic Update, zuerst antwortet der Server, erst dann ändert sich die Liste
@@ -37,14 +42,26 @@ export function App() {
     }
   }
 
-  // DELETE: filter liefert ein neues, kürzeres Array ohne das Workout mit dieser Id
-  function handleWorkoutDelete(id: WorkoutId) {
-    setWorkouts(workouts.filter(workout => workout.id !== id));
+  // DELETE: zuerst der Server, dann liefert filter ein neues Array ohne das Workout mit dieser Id
+  async function handleWorkoutDelete(id: WorkoutId) {
+    try {
+      await deleteWorkout(id);
+      setWorkouts(current => current.filter(workout => workout.id !== id));
+      console.log("Workout deleted", id);
+    } catch (error) {
+      console.error("Could not delete workout", error);
+    }
   }
 
-  // CLEAR: ein neues, leeres Array ersetzt die Liste
-  function handleWorkoutsClear() {
-    setWorkouts([]);
+  // CLEAR: zuerst der Server, dann ersetzt ein neues, leeres Array die Liste
+  async function handleWorkoutsClear() {
+    try {
+      await deleteAllWorkouts();
+      setWorkouts([]);
+      console.log("Workouts cleared");
+    } catch (error) {
+      console.error("Could not clear workouts", error);
+    }
   }
 
   return (
@@ -54,6 +71,7 @@ export function App() {
         onWorkoutToggle={handleWorkoutToggle}
         onWorkoutDelete={handleWorkoutDelete}
         onWorkoutsClear={handleWorkoutsClear}/>
+
       {/* PROPS: der neue Titel kommt über den Callback nach oben */}
       <AddWorkout onWorkoutAdd={handleWorkoutAdd}/>
     </main>

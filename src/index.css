@@ -12,9 +12,15 @@ main {
     gap: 5px;
 }
 
+.error {
+    color: crimson;
+}
+
+
 /* TABLET DESKTOP */
 @media (min-width: 768px) {
     main {
         flex-direction: row;
     }
 }
+

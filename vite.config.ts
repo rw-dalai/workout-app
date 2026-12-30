@@ -7,8 +7,8 @@ export default defineConfig({
   server: {
     // PROXY: Vite leitet /api an das Backend weiter, der Browser sieht nur einen Origin: https://vite.dev/config/server-options#server-proxy
     proxy: {
-      // "/api": "http://localhost:8080",   // Java, Default von Spring Boot
-      "/api": "http://localhost:5281",      // C#, aus launchSettings.json
+      "/api": "http://localhost:8080",      // Java, Default von Spring Boot
+      // "/api": "http://localhost:5281",   // C#, aus launchSettings.json
     },
   },
 })

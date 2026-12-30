@@ -8,6 +8,7 @@ type WorkoutListProps = {
 }
 
 export function WorkoutList({workouts, onWorkoutToggle, onWorkoutDelete, onWorkoutsClear}: WorkoutListProps) {
+
   // RENDER: keine Workouts vorhanden
   if (workouts.length === 0) {
     return (
@@ -39,6 +40,7 @@ export function WorkoutList({workouts, onWorkoutToggle, onWorkoutDelete, onWorko
           </div>
         )
       }
+
       {/* EVENT: der Klick geht nach oben, es gibt nichts mitzugeben */}
       <button type="button" onClick={onWorkoutsClear}>Clear all</button>
     </section>

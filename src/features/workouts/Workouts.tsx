@@ -1,7 +1,7 @@
-import type {Workout, WorkoutId} from "../../models/workout";
-import {WorkoutList} from "./WorkoutList";
-import {AddWorkout} from "./AddWorkout";
-import {useClearWorkouts, useCreateWorkout, useDeleteWorkout, useUpdateWorkout, useWorkouts} from "./useWorkouts";
+import type {Workout, WorkoutId} from "@/models/workout";
+import {WorkoutList} from "@/features/workouts/WorkoutList";
+import {AddWorkout} from "@/features/workouts/AddWorkout";
+import {useClearWorkouts, useCreateWorkout, useDeleteWorkout, useUpdateWorkout, useWorkouts} from "@/features/workouts/useWorkouts";
 
 export function Workouts() {
   // TANSTACK: alle Aufrufe von useWorkouts teilen sich einen Cache
@@ -30,11 +30,12 @@ export function Workouts() {
   }
 
   return (
-    <div className="workouts">
+    // TAILWIND: Handy zuerst, ohne Präfix untereinander, ab md (768px) nebeneinander
+    <div className="flex flex-col gap-8 md:flex-row">
       {/* RENDER: genau einer von drei Zuständen: lädt, Fehler oder Daten da */}
       {/* ALTERNATIVE: echte Apps zeigen bei einem Fehler oft die alten Daten weiter und melden ihn als Toast */}
       {isPending && <p>Loading workouts...</p>}
-      {isError && <p className="error">Could not load workouts</p>}
+      {isError && <p className="text-destructive">Could not load workouts</p>}
       {isSuccess &&
         <WorkoutList
           workouts={workouts}

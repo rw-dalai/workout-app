@@ -1,25 +1,33 @@
-import type {Workout, WorkoutId} from "../models/workout";
+import type {Workout, WorkoutId} from "@/models/workout";
 
 // API: eine Funktion pro Request an /api/workouts, die Komponenten rufen fetch nie selbst auf
 
 // PROBLEM DETAILS: RFC 9457, so antworten beide Backends bei 4xx und 5xx, siehe GlobalExceptionHandler in Java und C#
 // {
 //   "type": "about:blank",
-//   "title": "Conflict",
-//   "status": 409,
-//   "detail": "A workout with this title already exists",
-//   "instance": "/api/workouts"
+//   "title": "Bad Request",
+//   "status": 400,
+//   "detail": "Validation failed",
+//   "instance": "/api/workouts",
+//   "errors": { "title": ["Title must have at least 3 characters"] }
 // }
+// - detail: Exception aus dem Application Layer (Service) oder dem Domain Layer (Model) -> Toast
+// - errors: Validierung des DTO, je Feld die Meldungen -> gehört ans Feld im Formular
+// TODO: errors später ans Feld hängen, heute zeigt der Toast alle Meldungen, mit Komma getrennt
 type ProblemDetails = {
   title: string,
   status: number,
   detail?: string,
+  errors?: Record<string, string[]>,   // nur bei 400, je Feld eine Liste von Meldungen
 }
 
-// ERROR: liest die Meldung aus den Problem Details, ohne JSON oder ohne detail bleibt nur der Status
+// ERROR: liest die Meldung aus den Problem Details, zuerst errors, dann detail, sonst bleibt nur der Status
 async function readErrorMessage(response: Response): Promise<string> {
   try {
     const problem: ProblemDetails = await response.json();
+    if (problem.errors) {
+      return Object.values(problem.errors).flat().join(", ");
+    }
     return problem.detail ?? `HTTP ${response.status}`;
   } catch {
     return `HTTP ${response.status}`;

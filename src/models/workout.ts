@@ -11,9 +11,15 @@ export type Workout = {
   done: boolean,
 }
 
+// FORM: dieselben Grenzen wie am Server
+export const TITLE_MIN_LENGTH = 3;
+export const TITLE_MAX_LENGTH = 100;
+
 // FORM: das Schema sagt, was gültig ist
 export const workoutSchema = z.object({
-  title: z.string().trim().min(3, "At least 3 characters are required"),
+  title: z.string().trim()
+    .min(TITLE_MIN_LENGTH, `At least ${TITLE_MIN_LENGTH} characters are required`)
+    .max(TITLE_MAX_LENGTH, `At most ${TITLE_MAX_LENGTH} characters are allowed`),
 });
 
 // FORM: der Typ kommt aus dem Schema

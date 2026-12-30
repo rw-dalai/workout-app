@@ -1,5 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {createWorkout, deleteAllWorkouts, deleteWorkout, getAllWorkouts, updateWorkout} from "../../api/workouts.api";
+import {toast} from "sonner";
+import {createWorkout, deleteAllWorkouts, deleteWorkout, getAllWorkouts, updateWorkout} from "@/api/workouts.api";
 
 const workoutsQueryKey = ["workouts"];
 
@@ -13,11 +14,12 @@ export function useCreateWorkout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createWorkout,
-    onSuccess: async newWorkout => {
+    // TOAST: das Ergebnis der Aktion, bei einem Fehler die Meldung des Servers
+    onSuccess: async () => {
       await queryClient.invalidateQueries({queryKey: workoutsQueryKey});
-      console.log("Workout added", newWorkout);
+      toast.success("Workout added");
     },
-    onError: error => console.error("Could not add workout", error),
+    onError: error => toast.error(error.message),
   });
 }
 
@@ -25,11 +27,11 @@ export function useUpdateWorkout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: updateWorkout,
-    onSuccess: async savedWorkout => {
+    onSuccess: async () => {
       await queryClient.invalidateQueries({queryKey: workoutsQueryKey});
-      console.log("Workout updated", savedWorkout);
+      toast.success("Workout updated");
     },
-    onError: error => console.error("Could not update workout", error),
+    onError: error => toast.error(error.message),
   });
 }
 
@@ -39,9 +41,9 @@ export function useDeleteWorkout() {
     mutationFn: deleteWorkout,
     onSuccess: async () => {
       await queryClient.invalidateQueries({queryKey: workoutsQueryKey});
-      console.log("Workout deleted");
+      toast.success("Workout deleted");
     },
-    onError: error => console.error("Could not delete workout", error),
+    onError: error => toast.error(error.message),
   });
 }
 
@@ -51,8 +53,8 @@ export function useClearWorkouts() {
     mutationFn: deleteAllWorkouts,
     onSuccess: async () => {
       await queryClient.invalidateQueries({queryKey: workoutsQueryKey});
-      console.log("Workouts cleared");
+      toast.success("Workouts cleared");
     },
-    onError: error => console.error("Could not clear workouts", error),
+    onError: error => toast.error(error.message),
   });
 }

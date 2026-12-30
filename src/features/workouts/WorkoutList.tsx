@@ -1,4 +1,5 @@
-import type {Workout, WorkoutId} from "../../models/workout";
+import type {Workout, WorkoutId} from "@/models/workout";
+import {Button} from "@/components/ui/button";
 
 type WorkoutListProps = {
   workouts: Workout[],
@@ -12,19 +13,19 @@ export function WorkoutList({workouts, onWorkoutToggle, onWorkoutDelete, onWorko
   // RENDER: keine Workouts vorhanden
   if (workouts.length === 0) {
     return (
-      <section>
-        <h2>Workout List</h2>
+      <section className="flex flex-col items-start gap-2">
+        <h2 className="text-xl font-semibold">Workout List</h2>
         <p>No workouts available</p>
       </section>
     )
   }
 
   return (
-    <section>
-      <h2>Workout List</h2>
+    <section className="flex flex-col items-start gap-2">
+      <h2 className="text-xl font-semibold">Workout List</h2>
       {
         workouts.map(workout =>
-          <div key={workout.id} className="workout-list-elem">
+          <div key={workout.id} className="flex items-center gap-2">
 
             <input type="checkbox"
                id={`workout-${workout.id}`}
@@ -35,14 +36,15 @@ export function WorkoutList({workouts, onWorkoutToggle, onWorkoutDelete, onWorko
             {workout.done && <span> - DONE</span>}
 
             {/* EVENT: der Klick geht mit der Id dieses Workouts nach oben */}
-            <button type="button" aria-label={`Delete ${workout.title}`}
-               onClick={() => onWorkoutDelete(workout.id)}>❌</button>
+            {/* SHADCN: Button ist kopierter Code in components/ui, wir wählen nur variant und size */}
+            <Button type="button" variant="ghost" size="icon" aria-label={`Delete ${workout.title}`}
+               onClick={() => onWorkoutDelete(workout.id)}>❌</Button>
           </div>
         )
       }
 
       {/* EVENT: der Klick geht nach oben, es gibt nichts mitzugeben */}
-      <button type="button" onClick={onWorkoutsClear}>Clear all</button>
+      <Button type="button" variant="destructive" onClick={onWorkoutsClear}>Clear all</Button>
     </section>
   );
 }

@@ -1,8 +1,8 @@
 import {createBrowserRouter} from "react-router";
-import {AppShell} from "./AppShell";
-import {WorkoutsPage} from "./pages/WorkoutsPage";
-import {ProfilePage} from "./pages/ProfilePage";
-import {NotFoundPage} from "./pages/NotFoundPage";
+import {AppShell} from "@/app/AppShell";
+import {WorkoutsPage} from "@/app/pages/WorkoutsPage";
+import {ProfilePage} from "@/app/pages/ProfilePage";
+import {NotFoundPage} from "@/app/pages/NotFoundPage";
 
 // ROUTE: richtet die Routen der App ein, der Router entsteht einmal außerhalb von React: https://reactrouter.com/start/data/routing
 export const router = createBrowserRouter([

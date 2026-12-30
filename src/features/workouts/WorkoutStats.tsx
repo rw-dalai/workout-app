@@ -1,4 +1,4 @@
-import {useWorkouts} from "./useWorkouts";
+import {useWorkouts} from "@/features/workouts/useWorkouts";
 
 export function WorkoutStats() {
   // TANSTACK: dieselbe Liste wie in Workouts, sie kommt aus dem Cache und nicht über Props
@@ -9,7 +9,7 @@ export function WorkoutStats() {
   }
 
   if (isError) {
-    return <p className="error">Could not load workouts</p>;
+    return <p className="text-destructive">Could not load workouts</p>;
   }
 
   // STATE: die Zahlen werden bei jedem Render aus der Liste berechnet und nie gespeichert
@@ -17,8 +17,8 @@ export function WorkoutStats() {
   const openCount = workouts.length - doneCount;
 
   return (
-    <section>
-      <h2>My Progress</h2>
+    <section className="flex flex-col items-start gap-2">
+      <h2 className="text-xl font-semibold">My Progress</h2>
       <p>Workouts: {workouts.length}</p>
       <p>Done: {doneCount}</p>
       <p>Open: {openCount}</p>

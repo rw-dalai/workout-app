@@ -1,5 +1,14 @@
+nav {
+    display: flex;
+    gap: 16px;
+}
+
+nav a.active {
+    font-weight: bold;
+}
+
 /* MOBILE */
-main {
+.workouts {
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -19,8 +28,7 @@ main {
 
 /* TABLET DESKTOP */
 @media (min-width: 768px) {
-    main {
+    .workouts {
         flex-direction: row;
     }
 }
-

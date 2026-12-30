@@ -1,9 +1,9 @@
-import type {Workout, WorkoutId} from "./models/workout";
-import {WorkoutList} from "./features/workouts/WorkoutList";
-import {AddWorkout} from "./features/workouts/AddWorkout";
-import {useClearWorkouts, useCreateWorkout, useDeleteWorkout, useUpdateWorkout, useWorkouts} from "./features/workouts/useWorkouts";
+import type {Workout, WorkoutId} from "../../models/workout";
+import {WorkoutList} from "./WorkoutList";
+import {AddWorkout} from "./AddWorkout";
+import {useClearWorkouts, useCreateWorkout, useDeleteWorkout, useUpdateWorkout, useWorkouts} from "./useWorkouts";
 
-export function App() {
+export function Workouts() {
   // TANSTACK: alle Aufrufe von useWorkouts teilen sich einen Cache
   const {data: workouts, isPending, isError, isSuccess} = useWorkouts();
   const createMutation = useCreateWorkout();
@@ -30,7 +30,7 @@ export function App() {
   }
 
   return (
-    <main>
+    <div className="workouts">
       {/* RENDER: genau einer von drei Zuständen: lädt, Fehler oder Daten da */}
       {/* ALTERNATIVE: echte Apps zeigen bei einem Fehler oft die alten Daten weiter und melden ihn als Toast */}
       {isPending && <p>Loading workouts...</p>}
@@ -45,6 +45,6 @@ export function App() {
 
       {/* PROPS: der neue Titel kommt über den Callback nach oben */}
       <AddWorkout onWorkoutAdd={handleWorkoutAdd}/>
-    </main>
+    </div>
   )
 }

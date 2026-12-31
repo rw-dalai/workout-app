@@ -1,0 +1,39 @@
+/* Die Fläche hinter jeder Story auf der Seite Docs hat den Hintergrund der App, damit hell und dunkel dort stimmen */
+.docs-story {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Die Zeilen unseres Kommentars (Typ, State, Befüllung ...) bleiben auf der Seite Docs untereinander */
+.sbdocs-content > p {
+  white-space: pre-line;
+}
+
+/*
+ * Der Code unter „Show code" ist hell. Storybook zeigt ihn unter einem Bild immer dunkel,
+ * parameters.docs.source.dark wirkt dort nicht, darum stehen die Farben hier: https://storybook.js.org/docs/api/doc-blocks/doc-block-source
+ */
+.sbdocs-preview div:has(> div .prismjs) {
+  background: #fafafa !important;
+}
+
+.sbdocs-preview .prismjs,
+.sbdocs-preview .prismjs .token {
+  color: #27272a !important;
+}
+
+.sbdocs-preview .prismjs .token.keyword {
+  color: #7c3aed !important;
+}
+
+.sbdocs-preview .prismjs :is(.token.tag, .token.class-name):not(.punctuation, .attr-name, .attr-value, .script) {
+  color: #1d4ed8 !important;
+}
+
+.sbdocs-preview .prismjs .token.attr-name {
+  color: #9a3412 !important;
+}
+
+.sbdocs-preview .prismjs :is(.token.string, .token.attr-value):not(.punctuation) {
+  color: #166534 !important;
+}

@@ -39,6 +39,28 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
+    --color-primary-text: var(--primary-text);
+    --color-primary-subtle: var(--primary-subtle);
+    --color-primary-border: var(--primary-border);
+    --color-label-foreground: var(--label-foreground);
+    --color-subtle-foreground: var(--subtle-foreground);
+    --color-surface-inset: var(--surface-inset);
+    --color-warning: var(--warning);
+    --color-warning-subtle: var(--warning-subtle);
+    --color-warning-border: var(--warning-border);
+    --color-destructive-subtle: var(--destructive-subtle);
+    --color-destructive-border: var(--destructive-border);
+    --color-destructive-solid: var(--destructive-solid);
+    --color-destructive-solid-foreground: var(--destructive-solid-foreground);
+    --color-destructive-icon: var(--destructive-icon);
+    --color-bar-top: var(--bar-top);
+    --color-bar-bottom: var(--bar-bottom);
+    --color-theme-default: var(--theme-default);
+    --color-theme-alternative: var(--theme-alternative);
+    --shadow-card: var(--card-shadow);
+    --shadow-glow: var(--glow);
+    --shadow-glow-sm: var(--glow-sm);
+    --drop-shadow-glow-icon: var(--glow-icon);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -49,24 +71,25 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    color-scheme: light;
+    --background: var(--color-zinc-50);
+    --foreground: var(--color-zinc-950);
+    --card: var(--color-white);
+    --card-foreground: var(--color-zinc-950);
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-zinc-950);
+    --primary: var(--color-emerald-500);
+    --primary-foreground: var(--color-zinc-950);
+    --secondary: var(--color-zinc-100);
+    --secondary-foreground: var(--color-zinc-900);
+    --muted: var(--color-zinc-200);
+    --muted-foreground: var(--color-zinc-600);
+    --accent: var(--color-zinc-100);
+    --accent-foreground: var(--color-zinc-900);
+    --destructive: var(--color-red-700);
+    --border: var(--color-zinc-200);
+    --input: var(--color-zinc-300);
+    --ring: var(--color-emerald-600);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -81,27 +104,51 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    --primary-text: var(--color-emerald-800);
+    --primary-subtle: --alpha(var(--color-emerald-500) / 15%);
+    --primary-border: --alpha(var(--color-emerald-500) / 30%);
+    --label-foreground: var(--color-zinc-700);
+    --subtle-foreground: var(--color-zinc-500);
+    --surface-inset: var(--color-zinc-50);
+    --warning: var(--color-amber-800);
+    --warning-subtle: --alpha(var(--color-amber-500) / 15%);
+    --warning-border: --alpha(var(--color-amber-500) / 30%);
+    --destructive-subtle: --alpha(var(--color-red-500) / 10%);
+    --destructive-border: --alpha(var(--color-red-500) / 30%);
+    --destructive-solid: var(--color-red-700);
+    --destructive-solid-foreground: var(--color-white);
+    --destructive-icon: var(--color-red-700);
+    --overlay: --alpha(var(--color-black) / 10%);
+    --bar-top: --alpha(var(--color-white) / 80%);
+    --bar-bottom: --alpha(var(--color-white) / 90%);
+    --theme-default: var(--color-emerald-500);
+    --theme-alternative: var(--color-pink-500);
+    --card-shadow: 0 10px 15px -3px --alpha(var(--color-black) / 5%), 0 4px 6px -4px --alpha(var(--color-black) / 5%);
+    --glow: 0 0 20px --alpha(var(--color-emerald-500) / 35%);
+    --glow-sm: 0 0 10px --alpha(var(--color-emerald-500) / 25%);
+    --glow-icon: 0 0 6px --alpha(var(--color-emerald-500) / 40%);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    color-scheme: dark;
+    --background: var(--color-zinc-950);
+    --foreground: var(--color-zinc-100);
+    --card: var(--color-zinc-900);
+    --card-foreground: var(--color-zinc-100);
+    --popover: var(--color-zinc-900);
+    --popover-foreground: var(--color-zinc-100);
+    --primary: var(--color-emerald-500);
+    --primary-foreground: var(--color-zinc-950);
+    --secondary: var(--color-zinc-800);
+    --secondary-foreground: var(--color-zinc-100);
+    --muted: var(--color-zinc-800);
+    --muted-foreground: var(--color-zinc-400);
+    --accent: var(--color-zinc-800);
+    --accent-foreground: var(--color-zinc-100);
+    --destructive: var(--color-red-400);
+    --border: var(--color-zinc-800);
+    --input: var(--color-zinc-700);
+    --ring: var(--color-emerald-500);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -115,6 +162,29 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+    --primary-text: var(--color-emerald-400);
+    --primary-subtle: --alpha(var(--color-emerald-500) / 15%);
+    --primary-border: --alpha(var(--color-emerald-500) / 30%);
+    --label-foreground: var(--color-zinc-300);
+    --subtle-foreground: var(--color-zinc-500);
+    --surface-inset: --alpha(var(--color-zinc-950) / 40%);
+    --warning: var(--color-amber-400);
+    --warning-subtle: --alpha(var(--color-amber-500) / 15%);
+    --warning-border: --alpha(var(--color-amber-500) / 30%);
+    --destructive-subtle: --alpha(var(--color-red-500) / 15%);
+    --destructive-border: --alpha(var(--color-red-500) / 30%);
+    --destructive-solid: var(--color-red-500);
+    --destructive-solid-foreground: var(--color-white);
+    --destructive-icon: --alpha(var(--color-red-400) / 80%);
+    --overlay: --alpha(var(--color-black) / 60%);
+    --bar-top: --alpha(var(--color-zinc-950) / 80%);
+    --bar-bottom: --alpha(var(--color-zinc-950) / 90%);
+    --theme-default: var(--color-emerald-500);
+    --theme-alternative: var(--color-pink-500);
+    --card-shadow: 0 10px 15px -3px --alpha(var(--color-black) / 20%), 0 4px 6px -4px --alpha(var(--color-black) / 20%);
+    --glow: 0 0 20px --alpha(var(--color-emerald-500) / 55%);
+    --glow-sm: 0 0 10px --alpha(var(--color-emerald-500) / 45%);
+    --glow-icon: 0 0 6px --alpha(var(--color-emerald-500) / 100%);
 }
 
 @layer base {
@@ -127,4 +197,10 @@
   html {
     @apply font-sans;
     }
+}
+
+/* Die Fläche hinter Dialogen, Sheets und Drawern: einmal hier, damit die Dateien in components/ui unverändert bleiben */
+[data-slot$="-overlay"] {
+  background-color: var(--overlay);
+  backdrop-filter: blur(8px);
 }

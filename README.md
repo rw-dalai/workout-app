@@ -28,10 +28,16 @@ src/
 ├── main.tsx          startet die App
 ├── app/              baut die App zusammen: Router, Shell, Pages
 ├── features/         je Feature ein Ordner: Komponenten und Hooks
-├── components/ui/    fertige Bausteine wie Button und Input
+├── components/
+│   ├── ui/           fertige Bausteine wie Button und Input
+│   ├── molecules/    eigene Bausteine aus wenigen Atomen, die Story liegt daneben
+│   └── organisms/    größere eigene Bausteine wie Dialoge und Navigation, die Story liegt daneben
 ├── api/              je Request eine Funktion mit fetch
 ├── models/           die Typen der Daten
 └── lib/              richtet eine Bibliothek ein
+
+.storybook/
+└── design-system/    die Seiten des Design Systems im Storybook: Farben, Schrift, Abstände
 ```
 
 ## Guides
